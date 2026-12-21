@@ -1,0 +1,28 @@
+{
+  "runs": [
+    {
+      "trial": 1,
+      "method": "SDK",
+      "phase": "build",
+      "node": "v24",
+      "seconds": 3,
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "method": "SDK",
+      "phase": "build",
+      "node": "v24",
+      "seconds": 4,
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "method": "SDK",
+      "phase": "build",
+      "node": "v24",
+      "seconds": 5,
+      "passed": true
+    }
+  ]
+}

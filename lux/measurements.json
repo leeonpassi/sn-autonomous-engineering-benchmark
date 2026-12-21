@@ -1,0 +1,28 @@
+{
+  "runs": [
+    {
+      "method": "Now SDK",
+      "phase": "build",
+      "seconds": 8.249075417,
+      "passed": true,
+      "node": "v26.8.1",
+      "trial": 1
+    },
+    {
+      "method": "Now SDK",
+      "phase": "build",
+      "seconds": 4.13416575,
+      "passed": true,
+      "node": "v26.8.1",
+      "trial": 2
+    },
+    {
+      "method": "Now SDK",
+      "phase": "build",
+      "seconds": 4.908420833999999,
+      "passed": true,
+      "node": "v26.8.1",
+      "trial": 3
+    }
+  ]
+}

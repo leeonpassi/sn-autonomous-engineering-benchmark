@@ -2,6 +2,56 @@
 
 [![Verify](https://github.com/leeonpassi/sn-autonomous-engineering-benchmark/actions/workflows/check.yml/badge.svg)](https://github.com/leeonpassi/sn-autonomous-engineering-benchmark/actions/workflows/check.yml)
 
+Collect durations and outcomes per method. Use a shared task, runner, warmup policy, phase, Node release and trial numbers. The app checks phase, Node release and trial sets. The operator controls runner and workload equivalence. It reports nearest-rank median and p95 of successful runs only. Any failure or fewer than three runs per method requires review. Avoid extrapolating a tail distribution from three trials.
+
+## Analyze your own evidence
+
+Use Node 24 and pnpm 10.34.6. Start from the repository root. The command line needs no dependencies. Replace [pass.json](lux/pass.json) with a normalized export that follows the same structure. Use pseudonymous identifiers and keep sensitive input outside the repository.
+
+```sh
+node lux/cli.mjs lux/pass.json
+node --test lux/domain.test.mjs
+cd lux
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
+pnpm start
+```
+
+Open [the local LUX app](http://127.0.0.1:4825). Select **Open JSON file**, then **Run checks**. Review each flagged item at its one-based source position. Correct the source and rerun. **Export report** downloads the decision and findings. Editing input clears stale results. **Load example** provides a separate practice case.
+
+![Example review in the standalone LUX app](lux/preview.png)
+
+### Automation and deployment
+
+Pipe JSON to `node lux/cli.mjs` or pass one file path. Exit 0 means every check passed, 1 means the input could not be processed and 2 means human review. The limit is 1 MiB, with up to 5,000 rows per list. Reports show up to 100 findings per analysis. Percentages count passing rules, so use the decision and failed IDs for gating. A passing result never triggers a write or approval.
+
+### Reproduce the local build baseline
+
+[Three measured Now SDK builds](lux/measurements.json) ran in sequence on one checkout using Node 26.8.1. These are wall-clock timings including npm startup. No Autonomous Engineer trial was captured.
+
+```sh
+(cd servicenow && npm ci)
+node scripts/collect.mjs > trials.json
+node lux/cli.mjs trials.json
+```
+
+Run the standalone UI in Docker from the repository root. Keep the loopback binding and port shown.
+
+```sh
+docker build -t sn-autonomous-engineering-benchmark-lux lux
+docker run --rm --read-only --cap-drop ALL -p 127.0.0.1:4825:4825 sn-autonomous-engineering-benchmark-lux
+```
+
+### Architecture and limits
+
+The [LUX page](lux/src/lux/pages/home/page.js) uses ServiceNow AIUXElement and the native alert component. The pinned browser build uses the package's versioned modules, disables remote theme lookup and uses its no-op telemetry module. Recheck those internal paths when upgrading. Installation needs registry access. Runtime needs no instance, model key or remote API. The HTTP server serves static assets only. Review files stay in the browser. Keep exported reports private because method labels and operational metrics may be sensitive.
+
+The browser and CLI share [validation](lux/analyze.mjs), [domain rules](lux/domain.mjs) and the [Build Agent scorecard](lux/score.mjs). A test compares the scoring source with the scoped app. Checks are deterministic. Use human review for meaning, authenticity and final authorization. This local single-user tool has no authentication or durable audit log. For shared hosting, add identity, access control, audit retention and approved data handling first.
+
+## Separate ServiceNow simulation
+
+The original scoped app and root Compose service below exercise policy and approval scenarios. They use a different input contract from the standalone analyzer. Keep simulation records separate from operational evidence.
+
 **Which build method meets the acceptance bar?** A partner compares delivery methods against one specification. A quick delivery cannot compensate for missing tests or unresolved defects. Edit the trial measurements to compare.
 
 **For Engineering lead • Delivery assessment** · [Architecture and operations](OPERATIONS.md) · [Policy](policy.mjs) · [Instance tests](instance_test.py)
