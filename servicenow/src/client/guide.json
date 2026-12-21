@@ -1,0 +1,64 @@
+{
+  "key": "bench",
+  "title": "Autonomous Engineering Benchmark",
+  "role": "Engineering lead \u2022 Delivery assessment",
+  "question": "Which build method meets the acceptance bar?",
+  "story": "A partner compares delivery methods against one specification. A quick delivery cannot compensate for missing tests or unresolved defects. Edit the trial measurements to compare.",
+  "labels": [
+    "Incomplete trial",
+    "Comparable trials"
+  ],
+  "good": {
+    "rows": [
+      {
+        "method": "Build Agent",
+        "spec": "A",
+        "passed": 32,
+        "defects": 0,
+        "minutes": 36,
+        "cost": 75
+      },
+      {
+        "method": "Now SDK",
+        "spec": "A",
+        "passed": 32,
+        "defects": 0,
+        "minutes": 48,
+        "cost": 55
+      },
+      {
+        "method": "Autonomous Engineer",
+        "spec": "A",
+        "passed": 32,
+        "defects": 0,
+        "minutes": 30,
+        "cost": 60
+      }
+    ]
+  },
+  "accent": "#995023",
+  "limits": "The example numbers are fictional. The SDK timing harness measures a local build only. Do not infer comparative vendor or developer performance from example trials.",
+  "endpoint": "/api/x_snc_lp_bench/bench_checks/run",
+  "rules": {
+    "methods": [
+      "Three distinct methods",
+      "Include one trial per method."
+    ],
+    "spec": [
+      "Identical specification",
+      "Use the same specification revision."
+    ],
+    "suite": [
+      "32 of 32 checks",
+      "Resolve every failing acceptance test."
+    ],
+    "defects": [
+      "No open defects",
+      "Close remaining defects and repeat the trial."
+    ],
+    "metrics": [
+      "Complete time and cost",
+      "Record positive elapsed minutes and normalized cost units."
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"rows":[{"method":"Build Agent","spec":"A","passed":31,"defects":1,"minutes":24,"cost":75},{"method":"Now SDK","spec":"A","passed":32,"defects":0,"minutes":48,"cost":55},{"method":"Autonomous Engineer","spec":"B","passed":32,"defects":0,"minutes":30,"cost":60}]}

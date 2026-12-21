@@ -1,0 +1,6 @@
+{
+  "scope": "x_snc_lp_bench",
+  "scopeId": "e5a1b23124fe5be19c4f17ec961188d5",
+  "name": "Autonomous Engineering Benchmark",
+  "tsconfigPath": "./src/server/tsconfig.json"
+}
